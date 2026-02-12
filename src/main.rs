@@ -73,7 +73,6 @@ async fn run_client(opt: Opt) -> Result<(), anyhow::Error> {
 
     let isd_as = "64-2:0:9c".parse().unwrap();
 
-    // Create an SCMP echo request towards the receiver sockets.
     let path = path_manager
         .path_wait(sender.local_addr().isd_asn(), isd_as, Utc::now())
         .await
@@ -88,7 +87,7 @@ async fn run_client(opt: Opt) -> Result<(), anyhow::Error> {
             let blue = rand::random::<u8>();
 
             let addr = scion_proto::address::ScionAddr::from_str(&format!(
-                "64-2:0:9c,fd00::{:x?}:{:x?}:{:x?}{:x?}:{:x?}{:x?}",
+                "64-2:0:9c,fd00::{:04x}:{:04x}:{:02x}{:02x}:{:02x}{:02x}",
                 x, y, opacity, red, green, blue,
             ));
 
